@@ -1,0 +1,40 @@
+[database]
+# SQL Server instance (e.g., "server\\instance" or "server,port")
+server = "localhost"
+
+# Default database for project discovery
+default_database = "master"
+
+# Database name pattern for Smart3D projects ({project} will be replaced)
+database_pattern = "{project}_RDB"
+
+# Connection settings
+trusted_connection = true
+driver = "SQL Server"
+
+[logging]
+level = "INFO"
+
+[queries]
+list_projects = "SELECT name FROM sys.databases WHERE name LIKE '%_RDB'"
+
+line_list = """
+SELECT
+    jAreaName.ItemName as Area,
+    jUnitName.ItemName as Unit,
+    jSystemName.ItemName as PipeSystem,
+    NI.ItemName As LineName,
+    LL.FluidSystem_ShortValue,
+    LL.FluidCode_ShortValue,
+    LL.oid as oid,
+    dbo.REPORTGetHierarchyPathByChildOid(LL.oid,'SystemHierarchy') as SystemPath
+FROM JPipelineSystem_CL LL
+JOIN JNamedItem NI on NI.oid = LL.oid
+LEFT JOIN XSystemHierarchy xshSystem ON (xshSystem.oiddestination=LL.oid)
+LEFT JOIN XSystemHierarchy xshSystem2 ON (xshSystem2.oiddestination=xshSystem.oidorigin)
+LEFT JOIN XSystemHierarchy xshUnit ON (xshUnit.oiddestination=xshSystem2.oidorigin)
+LEFT JOIN XSystemHierarchy xshArea ON (xshArea.oiddestination=xshUnit.oidorigin)
+LEFT JOIN JNamedItem jSystemName ON (jSystemName.oid=xshSystem.oidorigin)
+LEFT JOIN JNamedItem jUnitName ON (jUnitName.oid=xshUnit.oidorigin)
+LEFT JOIN JNamedItem jAreaName ON (jAreaName.oid=xshArea.oidOrigin)
+"""

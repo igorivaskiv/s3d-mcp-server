@@ -1,0 +1,51 @@
+"""S3D MCP Server - Main entry point."""
+
+import logging
+
+from fastmcp import FastMCP
+
+from .utils.config import load_config
+from .utils.database import get_line_list, list_projects
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+# Load configuration
+config = load_config()
+
+mcp = FastMCP("S3D MCP Server")
+
+
+@mcp.tool()
+def list_s3d_projects() -> list[str]:
+    """List all available Smart3D projects on the server.
+
+    Returns a list of project names that can be used with other tools.
+    """
+    return list_projects(config.database, config.queries)
+
+
+@mcp.tool()
+def get_s3d_line_list(project: str) -> list[dict]:
+    """Get list of all pipeline lines in a Smart3D project.
+
+    Args:
+        project: Smart3D project name (use list_s3d_projects to get available projects)
+
+    Returns:
+        List of lines with Area, Unit, PipeSystem, LineName, FluidSystem, FluidCode, oid, SystemPath
+    """
+    return get_line_list(config.database, config.queries, project)
+
+
+def main():
+    """Run the MCP server."""
+    logger.info("Starting S3D MCP Server")
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

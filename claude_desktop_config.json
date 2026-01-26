@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "s3d-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "D:\\projects\\S3D_MCP2",
+        "run",
+        "s3d-mcp"
+      ]
+    }
+  }
+}
