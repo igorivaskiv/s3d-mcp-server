@@ -123,3 +123,31 @@ def get_equipment_list(
         raise DBConnectionError(f"Failed to get equipment list from {project}: {e}") from e
 
 
+def get_instrument_list(
+    config: DatabaseConfig, queries: QueriesConfig, project: str
+) -> list[dict]:
+    """Get list of all instruments in a Smart3D project.
+
+    Args:
+        config: Database configuration
+        queries: SQL queries configuration
+        project: Smart3D project name
+
+    Returns:
+        List of dicts with instrument information (Name, PipeLineName, PipingClassName, NPD, etc.)
+    """
+    database = get_project_database_name(config, project)
+    engine = create_db_engine(config, database)
+
+    try:
+        with engine.connect() as conn:
+            result = conn.execute(text(queries.instrument_list))
+            columns = result.keys()
+            instruments = [dict(zip(columns, row)) for row in result]
+            logger.info(f"Found {len(instruments)} instruments in project {project}")
+            return instruments
+    except Exception as e:
+        logger.error(f"Failed to get instrument list from {project}: {e}")
+        raise DBConnectionError(f"Failed to get instrument list from {project}: {e}") from e
+
+
