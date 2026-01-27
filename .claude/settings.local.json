@@ -4,7 +4,9 @@
       "Bash(dir /a \"d:\\\\projects\\\\S3D_MCP2\")",
       "Bash(uv --version:*)",
       "Bash(uv run pytest:*)",
-      "Bash(uv run python:*)"
+      "Bash(uv run python:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: S3D MCP server for Smart3D\n\nMCP server using FastMCP to expose Smart3D project data to LLMs.\n\nFeatures:\n- list_s3d_projects: List available Smart3D projects on SQL Server\n- get_s3d_line_list: Get pipeline lines from a project\n\nConfiguration via config.toml with SQL queries externalized.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
     ]
   }
 }

@@ -38,3 +38,9 @@ LEFT JOIN JNamedItem jSystemName ON (jSystemName.oid=xshSystem.oidorigin)
 LEFT JOIN JNamedItem jUnitName ON (jUnitName.oid=xshUnit.oidorigin)
 LEFT JOIN JNamedItem jAreaName ON (jAreaName.oid=xshArea.oidOrigin)
 """
+
+object_by_name = """
+SELECT * FROM JDObject jdo
+JOIN JNamedItem jni ON jni.oid = jdo.oid
+WHERE jni.ItemName LIKE :name_pattern
+"""

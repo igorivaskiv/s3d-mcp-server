@@ -5,7 +5,7 @@ import logging
 from fastmcp import FastMCP
 
 from .utils.config import load_config
-from .utils.database import get_line_list, list_projects
+from .utils.database import get_line_list, get_object_by_name, list_projects
 
 logging.basicConfig(
     level=logging.INFO,
@@ -36,9 +36,10 @@ def get_s3d_line_list(project: str) -> list[dict]:
         project: Smart3D project name (use list_s3d_projects to get available projects)
 
     Returns:
-        List of lines with Area, Unit, PipeSystem, LineName, FluidSystem, FluidCode, oid, SystemPath
+        List of lines with Area, Unit, PipeSystem, LineName, FluidSystem, FluidCode, DateCreated, DateLastMidified, oid, SystemPath
     """
     return get_line_list(config.database, config.queries, project)
+
 
 
 def main():

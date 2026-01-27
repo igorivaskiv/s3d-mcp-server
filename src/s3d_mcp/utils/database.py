@@ -93,3 +93,37 @@ def get_line_list(
     except Exception as e:
         logger.error(f"Failed to get line list from {project}: {e}")
         raise DBConnectionError(f"Failed to get line list from {project}: {e}") from e
+
+
+def get_object_by_name(
+    config: DatabaseConfig, queries: QueriesConfig, project: str, name_pattern: str
+) -> list[dict]:
+    """Get object data by name pattern from a Smart3D project.
+
+    Args:
+        config: Database configuration
+        queries: SQL queries configuration
+        project: Smart3D project name
+        name_pattern: Name pattern to search for (supports SQL LIKE wildcards: % and _)
+
+    Returns:
+        List of dicts with object data matching the name pattern
+    """
+    database = get_project_database_name(config, project)
+    engine = create_db_engine(config, database)
+
+    try:
+        with engine.connect() as conn:
+            result = conn.execute(
+                text(queries.object_by_name),
+                {"name_pattern": name_pattern},
+            )
+            columns = result.keys()
+            objects = [dict(zip(columns, row)) for row in result]
+            logger.info(
+                f"Found {len(objects)} objects matching '{name_pattern}' in project {project}"
+            )
+            return objects
+    except Exception as e:
+        logger.error(f"Failed to get objects from {project}: {e}")
+        raise DBConnectionError(f"Failed to get objects from {project}: {e}") from e
