@@ -95,3 +95,31 @@ def get_line_list(
         raise DBConnectionError(f"Failed to get line list from {project}: {e}") from e
 
 
+def get_equipment_list(
+    config: DatabaseConfig, queries: QueriesConfig, project: str
+) -> list[dict]:
+    """Get list of all equipment in a Smart3D project.
+
+    Args:
+        config: Database configuration
+        queries: SQL queries configuration
+        project: Smart3D project name
+
+    Returns:
+        List of dicts with equipment information (Name, Description, X, Y, Z, etc.)
+    """
+    database = get_project_database_name(config, project)
+    engine = create_db_engine(config, database)
+
+    try:
+        with engine.connect() as conn:
+            result = conn.execute(text(queries.equipment_list))
+            columns = result.keys()
+            equipment = [dict(zip(columns, row)) for row in result]
+            logger.info(f"Found {len(equipment)} equipment items in project {project}")
+            return equipment
+    except Exception as e:
+        logger.error(f"Failed to get equipment list from {project}: {e}")
+        raise DBConnectionError(f"Failed to get equipment list from {project}: {e}") from e
+
+

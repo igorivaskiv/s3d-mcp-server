@@ -5,7 +5,7 @@ import logging
 from fastmcp import FastMCP
 
 from .utils.config import load_config
-from .utils.database import get_line_list, list_projects
+from .utils.database import get_equipment_list, get_line_list, list_projects
 
 logging.basicConfig(
     level=logging.INFO,
@@ -40,6 +40,18 @@ def get_s3d_line_list(project: str) -> list[dict]:
     """
     return get_line_list(config.database, config.queries, project)
 
+
+@mcp.tool()
+def get_s3d_equipment_list(project: str) -> list[dict]:
+    """Get list of all equipment in a Smart3D project.
+
+    Args:
+        project: Smart3D project name (use list_s3d_projects to get available projects)
+
+    Returns:
+        List of equipment with Name, Description, X, Y, Z coordinates, Area, Unit, DateCreated, DateLastModified, oid, Path
+    """
+    return get_equipment_list(config.database, config.queries, project)
 
 
 def main():

@@ -34,6 +34,7 @@ class QueriesConfig:
 
     list_projects: str
     line_list: str
+    equipment_list: str
 
 
 @dataclass
@@ -71,8 +72,8 @@ def load_config(config_path: Path | None = None) -> Config:
 
     queries_config = QueriesConfig(
         list_projects=data["queries"]["list_projects"],
-        line_list=data["queries"]["line_list"]
-     
+        line_list=data["queries"]["line_list"],
+        equipment_list=data["queries"]["equipment_list"],
     )
 
     return Config(database=db_config, logging=logging_config, queries=queries_config)
