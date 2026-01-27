@@ -5,7 +5,7 @@ import logging
 from fastmcp import FastMCP
 
 from .utils.config import load_config
-from .utils.database import get_line_list, get_object_by_name, list_projects
+from .utils.database import get_line_list, list_projects
 
 logging.basicConfig(
     level=logging.INFO,
