@@ -151,3 +151,59 @@ def get_instrument_list(
         raise DBConnectionError(f"Failed to get instrument list from {project}: {e}") from e
 
 
+def get_area_list(
+    config: DatabaseConfig, queries: QueriesConfig, project: str
+) -> list[dict]:
+    """Get list of all areas in a Smart3D project.
+
+    Args:
+        config: Database configuration
+        queries: SQL queries configuration
+        project: Smart3D project name
+
+    Returns:
+        List of dicts with area information (ItemName)
+    """
+    database = get_project_database_name(config, project)
+    engine = create_db_engine(config, database)
+
+    try:
+        with engine.connect() as conn:
+            result = conn.execute(text(queries.area_list))
+            columns = result.keys()
+            areas = [dict(zip(columns, row)) for row in result]
+            logger.info(f"Found {len(areas)} areas in project {project}")
+            return areas
+    except Exception as e:
+        logger.error(f"Failed to get area list from {project}: {e}")
+        raise DBConnectionError(f"Failed to get area list from {project}: {e}") from e
+
+
+def get_unit_list(
+    config: DatabaseConfig, queries: QueriesConfig, project: str
+) -> list[dict]:
+    """Get list of all units in a Smart3D project.
+
+    Args:
+        config: Database configuration
+        queries: SQL queries configuration
+        project: Smart3D project name
+
+    Returns:
+        List of dicts with unit information (UnitName)
+    """
+    database = get_project_database_name(config, project)
+    engine = create_db_engine(config, database)
+
+    try:
+        with engine.connect() as conn:
+            result = conn.execute(text(queries.unit_list))
+            columns = result.keys()
+            units = [dict(zip(columns, row)) for row in result]
+            logger.info(f"Found {len(units)} units in project {project}")
+            return units
+    except Exception as e:
+        logger.error(f"Failed to get unit list from {project}: {e}")
+        raise DBConnectionError(f"Failed to get unit list from {project}: {e}") from e
+
+
