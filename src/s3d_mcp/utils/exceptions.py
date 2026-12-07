@@ -19,3 +19,11 @@ class LineNotFoundError(S3DMCPError):
 
 class EquipmentNotFoundError(S3DMCPError):
     """Raised when equipment is not found in the project."""
+
+
+class ReadOnlyQueryError(S3DMCPError):
+    """Raised when a free-form SQL query is not a read-only SELECT statement."""
+
+
+class MetadataNotFoundError(S3DMCPError):
+    """Raised when a class, codelist or other metadata item is not found."""

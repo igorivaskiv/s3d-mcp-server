@@ -6,7 +6,15 @@
       "Bash(uv run pytest:*)",
       "Bash(uv run python:*)",
       "Bash(git rm:*)",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: S3D MCP server for Smart3D\n\nMCP server using FastMCP to expose Smart3D project data to LLMs.\n\nFeatures:\n- list_s3d_projects: List available Smart3D projects on SQL Server\n- get_s3d_line_list: Get pipeline lines from a project\n\nConfiguration via config.toml with SQL queries externalized.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: S3D MCP server for Smart3D\n\nMCP server using FastMCP to expose Smart3D project data to LLMs.\n\nFeatures:\n- list_s3d_projects: List available Smart3D projects on SQL Server\n- get_s3d_line_list: Get pipeline lines from a project\n\nConfiguration via config.toml with SQL queries externalized.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(uv run:*)",
+      "Bash(git -C \"D:\\\\projects\\\\S3D_MCP2\" status)",
+      "Bash(git -C \"D:\\\\projects\\\\S3D_MCP2\" diff)",
+      "Bash(git -C \"D:\\\\projects\\\\S3D_MCP2\" diff src/)",
+      "Bash(git -C \"D:\\\\projects\\\\S3D_MCP2\" add src/s3d_mcp/server.py src/s3d_mcp/utils/config.py src/s3d_mcp/utils/database.py)",
+      "Bash(git -C \"D:\\\\projects\\\\S3D_MCP2\" commit -m \"$\\(cat <<''EOF''\nAdd get_s3d_equipment_list tool\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "PowerShell(uv run python -c \"from s3d_mcp.utils.config import load_config; from s3d_mcp.utils.database import get_area_list, get_unit_list; cfg = load_config\\(\\); areas = get_area_list\\(cfg.database, cfg.queries, 'PoeStd'\\); print\\(f'Areas: {len\\(areas\\)}'\\); [print\\(f'  - {a}'\\) for a in areas[:10]]; units = get_unit_list\\(cfg.database, cfg.queries, 'PoeStd'\\); print\\(f'Units: {len\\(units\\)}'\\); [print\\(f'  - {u}'\\) for u in units[:10]]\")",
+      "PowerShell(uv run python -c \"from s3d_mcp.utils.config import load_config; from s3d_mcp.utils.database import get_line_list, get_equipment_list, get_instrument_list; cfg = load_config\\(\\); lines = get_line_list\\(cfg.database, cfg.queries, 'PoeStd'\\); print\\(f'Lines: {len\\(lines\\)}'\\); print\\(f'  sample: {lines[0] if lines else None}'\\); eq = get_equipment_list\\(cfg.database, cfg.queries, 'PoeStd'\\); print\\(f'Equipment: {len\\(eq\\)}'\\); print\\(f'  sample: {eq[0] if eq else None}'\\); inst = get_instrument_list\\(cfg.database, cfg.queries, 'PoeStd'\\); print\\(f'Instruments: {len\\(inst\\)}'\\); print\\(f'  sample: {inst[0] if inst else None}'\\)\")"
     ]
   }
 }

@@ -8,6 +8,11 @@ default_database = "master"
 # Database name pattern for Smart3D projects ({project} will be replaced)
 database_pattern = "{project}_RDB"
 
+# Projects and their databases are read from the site databases (*_SDB).
+# The two patterns below are only used for report databases no site database registers.
+# Metadata (schema) database used by the metadata lookup tools
+schema_database_pattern = "{project}_CDB_SCHEMA"
+
 # Connection settings
 trusted_connection = true
 driver = "SQL Server"
@@ -16,7 +21,6 @@ driver = "SQL Server"
 level = "INFO"
 
 [queries]
-list_projects = "SELECT name FROM sys.databases WHERE name LIKE '%_RDB'"
 
 line_list = """
 SELECT

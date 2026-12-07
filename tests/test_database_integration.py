@@ -36,18 +36,18 @@ class TestDatabaseConnection:
             result = conn.execute(text("SELECT 1"))
             assert result.fetchone()[0] == 1
 
-    def test_list_projects_returns_list(self, db_config, queries_config):
+    def test_list_projects_returns_list(self, db_config):
         """Test that list_projects returns a list of project names."""
-        projects = list_projects(db_config, queries_config)
+        projects = list_projects(db_config)
 
         assert isinstance(projects, list)
         print(f"\nFound {len(projects)} Smart3D projects:")
         for project in projects:
             print(f"  - {project}")
 
-    def test_list_projects_names_are_strings(self, db_config, queries_config):
+    def test_list_projects_names_are_strings(self, db_config):
         """Test that all project names are non-empty strings."""
-        projects = list_projects(db_config, queries_config)
+        projects = list_projects(db_config)
 
         for project in projects:
             assert isinstance(project, str)

@@ -19,6 +19,7 @@ class DatabaseConfig:
     database_pattern: str
     trusted_connection: bool
     driver: str
+    schema_database_pattern: str = "{project}_CDB_SCHEMA"
 
 
 @dataclass
@@ -32,7 +33,6 @@ class LoggingConfig:
 class QueriesConfig:
     """SQL queries configuration."""
 
-    list_projects: str
     line_list: str
     equipment_list: str
     instrument_list: str
@@ -67,6 +67,9 @@ def load_config(config_path: Path | None = None) -> Config:
         database_pattern=data["database"]["database_pattern"],
         trusted_connection=data["database"]["trusted_connection"],
         driver=data["database"]["driver"],
+        schema_database_pattern=data["database"].get(
+            "schema_database_pattern", "{project}_CDB_SCHEMA"
+        ),
     )
 
     logging_config = LoggingConfig(
@@ -74,7 +77,6 @@ def load_config(config_path: Path | None = None) -> Config:
     )
 
     queries_config = QueriesConfig(
-        list_projects=data["queries"]["list_projects"],
         line_list=data["queries"]["line_list"],
         equipment_list=data["queries"]["equipment_list"],
         instrument_list=data["queries"]["instrument_list"],
